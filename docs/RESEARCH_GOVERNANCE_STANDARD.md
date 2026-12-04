@@ -96,7 +96,19 @@ Report four separate facts where relevant: **computed**, **archived**, **numeric
 - A research/code PR must not silently change a manuscript or redefine a physical convention. Include manuscript changes only when explicitly in scope and separately identifiable in the diff.
 - A manuscript may temporarily lag behind a validated research record; do not change a physical result merely to match a draft.
 
-## 7. Relationship to other central standards
+## 7. Research objective, literature use, and scope discipline
+
+The project owner's latest explicit research objective is the organizing priority. Translate it into a bounded question and concrete outputs, and keep the work directed toward it unless evidence or a confirmed decision requires a change.
+
+Literature and source review serve the research task. Use them to identify relevant established results, reusable methods, datasets, definitions, and source-critical findings. Reuse and cite reliable prior results rather than reproducing them unnecessarily. Treat existing research as a foundation and working resource.
+
+Do not let repeated novelty checks, publication positioning, or debates over whether an intermediate step counts as original displace the research task. Compare prior studies when that comparison changes the method, the interpretation of evidence, or the conclusion. Conduct an overall originality and contribution assessment when the substantive result is ready for evaluation, manuscript positioning, or submission.
+
+Keep the scope disciplined. Do not introduce unrelated objections, review dimensions, or acceptance criteria after the predeclared criteria have been met. Close the current stage when its agreed scope and criteria are satisfied; carry non-blocking follow-up work into the next stage. Reopen completed work only when a concrete error, new evidence, material version change, or scope change warrants it.
+
+When a directly relevant prior result or validated method exists, reuse it with its exact provenance and proceed from it. Avoiding duplication is a useful practice, not a substitute for the research objective.
+
+## 8. Relationship to other central standards
 
 This document defines governance and authority boundaries. It does not duplicate the [Research Compute Policy](../RESEARCH_COMPUTE_POLICY.md), [Research Task Handoff Standard](RESEARCH_TASK_HANDOFF_STANDARD.md), [Scientific Diff Workflow](scientific-diff-workflow.md), [Research Quality Gate](governance/RESEARCH_QUALITY_GATE.md), [Calculation-result archival policy](CALCULATION_RESULT_ARCHIVAL_POLICY.md), [RCRPS v1.0.1](STRUCTURED_RESULT_DATA_STANDARD_v1.0.1.md), [Scientific review checklist](review-checklist.md), or [Git merge policy](governance/GIT_MERGE_POLICY.md).
 
