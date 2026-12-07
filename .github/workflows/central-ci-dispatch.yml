@@ -46,23 +46,31 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Checkout exact source commit
+      - name: Checkout exact public source commit
+        if: needs.validate.outputs.visibility == 'public'
         env:
           REPOSITORY: ${{ needs.validate.outputs.repository }}
           SHA: ${{ needs.validate.outputs.sha }}
-          VISIBILITY: ${{ needs.validate.outputs.visibility }}
-          READ_TOKEN: ${{ secrets.CENTRAL_CI_PRIVATE_READ_TOKEN }}
         run: |
           set -euo pipefail
           d="$RUNNER_TEMP/source"; mkdir -p "$d"; git -C "$d" init -q
           git -C "$d" remote add origin "https://github.com/$REPOSITORY.git"
-          if [[ "$VISIBILITY" == private ]]; then
-            test -n "$READ_TOKEN"
-            auth="$(printf 'x-access-token:%s' "$READ_TOKEN" | base64 -w0)"
-            git -C "$d" -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --depth=1 origin "$SHA" >/dev/null 2>&1
-          else
-            git -C "$d" fetch -q --depth=1 origin "$SHA" >/dev/null 2>&1
-          fi
+          git -C "$d" fetch -q --depth=1 origin "$SHA" >/dev/null 2>&1
+          git -C "$d" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$d" rev-parse HEAD)" = "$SHA"
+      - name: Checkout exact private source commit
+        if: needs.validate.outputs.visibility == 'private'
+        env:
+          REPOSITORY: ${{ needs.validate.outputs.repository }}
+          SHA: ${{ needs.validate.outputs.sha }}
+          READ_TOKEN: ${{ secrets.CENTRAL_CI_PRIVATE_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$READ_TOKEN"
+          d="$RUNNER_TEMP/source"; mkdir -p "$d"; git -C "$d" init -q
+          git -C "$d" remote add origin "https://github.com/$REPOSITORY.git"
+          auth="$(printf 'x-access-token:%s' "$READ_TOKEN" | base64 -w0)"
+          git -C "$d" -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --depth=1 origin "$SHA" >/dev/null 2>&1
           git -C "$d" checkout -q --detach FETCH_HEAD
           test "$(git -C "$d" rev-parse HEAD)" = "$SHA"
       - id: execute
