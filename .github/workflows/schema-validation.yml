@@ -84,7 +84,7 @@ jobs:
                   assert isinstance(job.get("steps"), list)
 
           central = (root / ".github/workflows/central-ci-dispatch.yml").read_text(encoding="utf-8")
-          for action in re.findall(r"uses:\\s*([^\\s]+)", central):
+          for action in re.findall(r"uses:\s*([^\s]+)", central):
               assert re.search(r"@[0-9a-f]{40}$", action), f"Action is not pinned to a full SHA: {action}"
           print("Central CI workflow YAML, registry, manifest schema/template, and action SHA pins: PASS")
           PY
