@@ -9,7 +9,7 @@ This public register tracks migration by repository. Private repository names ar
 | non-gaussian-multiparticle-production | Standards-adoption validation | Centralize standards validator | Pending adapter and manifest |
 | off-shell-vector-polarization | Standards-adoption validation | Centralize standards validator | Pending adapter and manifest |
 | radiative-dark-matter-nuclear-currents | Research-document and standards checks | Centralize document and standards validators | Pending adapter and manifest |
-| three-layer-fick-diffusion | Main and supplementary LaTeX build | Centralize manuscript compilation | Pending adapter and manifest |
+| three-layer-fick-diffusion | Main and supplementary LaTeX build | Centralize manuscript compilation | Pilot manifest and adapter staged in PR #11; waiting for central activation |
 | xsm-electroweak-transition | Standards-adoption and tests | Centralize tests and standards validation | Pending adapter and manifest |
 | Private research repositories | Mix of Python tests, Lean builds, numerical validation and manuscript compilation | Bounded CI after private allowlist, least-privilege read access, and security review | Private onboarding pending |
 | research-compute-control | Windows/GPU diagnostics and data-generation jobs | Keep hardware diagnostics and primary compute local | Not a generic CI target |
