@@ -40,6 +40,11 @@ class ManifestValidationTests(unittest.TestCase):
         self.assertEqual(result["timeout"], 20)
         self.assertEqual(len(result["steps"]), 1)
 
+    def test_unknown_top_level_fields_are_rejected(self):
+        bad = dict(self.manifest, secret="unexpected")
+        with self.assertRaisesRegex(ValueError, "unsupported top-level"):
+            self.validate(bad)
+
     def test_unregistered_profile_is_rejected(self):
         bad = dict(self.manifest, profile="unknown")
         with self.assertRaisesRegex(ValueError, "not centrally allowlisted"):
