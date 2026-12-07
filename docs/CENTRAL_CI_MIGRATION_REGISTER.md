@@ -4,7 +4,8 @@ This public register tracks migration by repository. Private repository names ar
 
 | Repository | Existing CI evidence | Planned central scope | Status |
 |---|---|---|---|
-| axial-vector | Large workflow collection; includes structured results, standards, regressions, LaTeX and many manual research jobs | Move bounded push/PR software checks; keep primary scientific runs and manual benchmarks local | Inventory and per-workflow classification required |
+| axial-vector | 140 workflows on main; includes structured results, standards, regressions, LaTeX and many manual research jobs | Move bounded push/PR software checks; keep primary scientific runs and manual benchmarks local | Inventory and per-workflow classification required |
+| ColliderAgent | 2 workflows: structured-result and standards-adoption validation | Centralize the bounded record validators | Pending adapter and manifest |
 | non-gaussian-multiparticle-production | Standards-adoption validation | Centralize standards validator | Pending adapter and manifest |
 | off-shell-vector-polarization | Standards-adoption validation | Centralize standards validator | Pending adapter and manifest |
 | radiative-dark-matter-nuclear-currents | Research-document and standards checks | Centralize document and standards validators | Pending adapter and manifest |
