@@ -39,6 +39,8 @@ def validate_manifest(manifest, allowed_profiles, max_timeout, source_root):
     """Validate a project manifest without executing any project code."""
     if not isinstance(manifest, dict):
         raise ValueError("manifest must be an object")
+    if set(manifest) - {"schema_version", "profile", "timeout_minutes", "steps", "artifacts"}:
+        raise ValueError("manifest contains unsupported top-level fields")
     if manifest.get("schema_version") != 1 or isinstance(manifest.get("schema_version"), bool):
         raise ValueError("unsupported manifest schema version")
     profile = manifest.get("profile")
