@@ -73,6 +73,8 @@ jobs:
           PROFILES: ${{ needs.validate.outputs.profiles }}
           MAX_TIMEOUT: ${{ needs.validate.outputs.timeout }}
           SOURCE_SHA: ${{ needs.validate.outputs.sha }}
+          SOURCE_REPOSITORY: ${{ needs.validate.outputs.repository }}
+          CENTRAL_COMMIT: ${{ github.sha }}
         run: python ci/run_manifest.py
       - if: always() && needs.validate.outputs.visibility == 'public'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
