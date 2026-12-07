@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run a registered project's bounded CI manifest on the central runner."""
-import fnmatch
+import hashlib
 import json
 import os
 import platform
@@ -143,7 +143,9 @@ def main():
         manifest_path = source / ".central-ci.json"
         if manifest_path.is_symlink() or not manifest_path.resolve().is_relative_to(source):
             raise ValueError("manifest must be a regular file inside the source repository")
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest_bytes = manifest_path.read_bytes()
+        manifest = json.loads(manifest_bytes.decode("utf-8"))
+        manifest_sha256 = hashlib.sha256(manifest_bytes).hexdigest()
         config = validate_manifest(
             manifest,
             os.environ["PROFILES"].split(","),
@@ -188,6 +190,8 @@ def main():
                 "status": step_status,
                 "exit_code": exit_code,
                 "timeout_minutes": step["timeout"],
+                "working_directory": str(step["cwd"].relative_to(source)),
+                "command_sha256": hashlib.sha256(step["run"].encode("utf-8")).hexdigest(),
             }
             if not private:
                 record["log_file"] = f"logs/{log_path.name}"
@@ -222,7 +226,13 @@ def main():
         "steps": steps,
     }
     if not private:
-        summary.update({"profile": profile, "source_commit": os.environ["SOURCE_SHA"]})
+        summary.update({
+            "profile": profile,
+            "source_repository": os.environ.get("SOURCE_REPOSITORY", "unknown"),
+            "source_commit": os.environ["SOURCE_SHA"],
+            "central_commit": os.environ.get("CENTRAL_COMMIT", "unknown"),
+            "manifest_sha256": manifest_sha256 if "manifest_sha256" in locals() else None,
+        })
         if failure_reason:
             summary["failure_reason"] = failure_reason
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
