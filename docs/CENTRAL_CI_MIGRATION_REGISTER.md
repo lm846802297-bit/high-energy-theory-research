@@ -1,5 +1,7 @@
 # Central CI Migration Register
 
+This public register tracks migration by repository. Private repository names are intentionally kept out of the public infrastructure repository; private onboarding inventory belongs in the encrypted central configuration.
+
 | Repository | Existing CI evidence | Planned central scope | Status |
 |---|---|---|---|
 | axial-vector | Large workflow collection; includes structured results, standards, regressions, LaTeX and many manual research jobs | Move bounded push/PR software checks; keep primary scientific runs and manual benchmarks local | Inventory and per-workflow classification required |
@@ -8,11 +10,7 @@
 | radiative-dark-matter-nuclear-currents | Research-document and standards checks | Centralize document and standards validators | Pending adapter and manifest |
 | three-layer-fick-diffusion | Main and supplementary LaTeX build | Centralize manuscript compilation | Pending adapter and manifest |
 | xsm-electroweak-transition | Standards-adoption and tests | Centralize tests and standards validation | Pending adapter and manifest |
-| LZ-3-body-for-hdm (private) | Lean, structured-result, standards, and many research workflows | Bounded CI after private allowlist and credentials | Private onboarding pending |
-| hkmg-gaa-nanosheet-theory (private) | Python unit tests documented in README | Python regression manifest | Private onboarding pending |
-| kapitza-waveform-optimization (private) | Manuscript and research archive | Only build/regression CI | Private onboarding pending |
-| mathematics-research (private) | Formal proof archive | Lean build after toolchain pinning | Private onboarding pending |
-| robin-capture-jsp (private) | Numerical and manuscript archive | Bounded tests and LaTeX build | Private onboarding pending |
+| Private research repositories | Mix of Python tests, Lean builds, numerical validation and manuscript compilation | Bounded CI after private allowlist, least-privilege read access, and security review | Private onboarding pending |
 | research-compute-control | Windows/GPU diagnostics and data-generation jobs | Keep hardware diagnostics and primary compute local | Not a generic CI target |
 
 Application releases, deployments, and non-research utilities are outside this initial research-CI scope.
