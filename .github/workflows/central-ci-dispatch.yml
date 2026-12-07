@@ -1,0 +1,115 @@
+name: Central CI dispatcher
+on:
+  repository_dispatch:
+    types: [central-ci-request]
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: Registered public repository owner/name
+        required: true
+        type: string
+      sha:
+        description: Exact 40-character commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: central-ci-${{ github.event.client_payload.sha || inputs.sha || github.run_id }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    outputs:
+      repository: ${{ steps.request.outputs.repository }}
+      sha: ${{ steps.request.outputs.sha }}
+      visibility: ${{ steps.request.outputs.visibility }}
+      profiles: ${{ steps.request.outputs.profiles }}
+      timeout: ${{ steps.request.outputs.timeout }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: request
+        env:
+          PRIVATE_ALLOWLIST: ${{ secrets.CENTRAL_CI_PRIVATE_REPOSITORIES }}
+          REPOSITORY_INPUT: ${{ inputs.repository }}
+          SHA_INPUT: ${{ inputs.sha }}
+        run: python ci/validate_dispatch.py
+  run:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      outcome: ${{ steps.execute.outcome }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Checkout exact public source commit
+        if: needs.validate.outputs.visibility == 'public'
+        env:
+          REPOSITORY: ${{ needs.validate.outputs.repository }}
+          SHA: ${{ needs.validate.outputs.sha }}
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/source"; mkdir -p "$d"; git -C "$d" init -q
+          git -C "$d" remote add origin "https://github.com/$REPOSITORY.git"
+          git -C "$d" fetch -q --depth=1 origin "$SHA" >/dev/null 2>&1
+          git -C "$d" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$d" rev-parse HEAD)" = "$SHA"
+      - name: Checkout exact private source commit
+        if: needs.validate.outputs.visibility == 'private'
+        env:
+          REPOSITORY: ${{ needs.validate.outputs.repository }}
+          SHA: ${{ needs.validate.outputs.sha }}
+          READ_TOKEN: ${{ secrets.CENTRAL_CI_PRIVATE_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$READ_TOKEN"
+          d="$RUNNER_TEMP/source"; mkdir -p "$d"; git -C "$d" init -q
+          git -C "$d" remote add origin "https://github.com/$REPOSITORY.git"
+          auth="$(printf 'x-access-token:%s' "$READ_TOKEN" | base64 -w0)"
+          git -C "$d" -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --depth=1 origin "$SHA" >/dev/null 2>&1
+          git -C "$d" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$d" rev-parse HEAD)" = "$SHA"
+      - id: execute
+        continue-on-error: true
+        env:
+          SOURCE: ${{ runner.temp }}/source
+          VISIBILITY: ${{ needs.validate.outputs.visibility }}
+          PROFILES: ${{ needs.validate.outputs.profiles }}
+          MAX_TIMEOUT: ${{ needs.validate.outputs.timeout }}
+          SOURCE_SHA: ${{ needs.validate.outputs.sha }}
+          SOURCE_REPOSITORY: ${{ needs.validate.outputs.repository }}
+          CENTRAL_COMMIT: ${{ github.sha }}
+        run: python ci/run_manifest.py
+      - if: always() && needs.validate.outputs.visibility == 'public'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: central-ci-${{ github.run_id }}
+          path: ${{ runner.temp }}/central-ci-results
+          if-no-files-found: warn
+          retention-days: 14
+      - if: steps.execute.outcome != 'success'
+        run: exit 1
+  report:
+    if: always() && needs.validate.result == 'success'
+    needs: [validate, run]
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - env:
+          TOKEN: ${{ secrets.CENTRAL_CI_STATUS_TOKEN }}
+          REPOSITORY: ${{ needs.validate.outputs.repository }}
+          SHA: ${{ needs.validate.outputs.sha }}
+          STATE: ${{ needs.run.outputs.outcome == 'success' && 'success' || 'failure' }}
+          TARGET: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [[ -z "$TOKEN" ]]; then echo "Status token not configured"; exit 0; fi
+          python - <<'PY'
+          import json, os, urllib.request
+          body={"state":os.environ["STATE"],"context":"Central CI","description":"Central CI result","target_url":os.environ["TARGET"]}
+          req=urllib.request.Request("https://api.github.com/repos/"+os.environ["REPOSITORY"]+"/statuses/"+os.environ["SHA"],data=json.dumps(body).encode(),headers={"Authorization":"Bearer "+os.environ["TOKEN"],"Accept":"application/vnd.github+json","Content-Type":"application/json","X-GitHub-Api-Version":"2022-11-28"},method="POST")
+          urllib.request.urlopen(req,timeout=20).close()
+          PY

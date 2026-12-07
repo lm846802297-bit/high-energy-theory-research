@@ -127,3 +127,9 @@ Do not treat the candidate as an approved release until all release gates have b
 Passing software tests is not proof of a correct physical derivation. A correct derivation is not, by itself, proof that a numerical implementation or an experimental constraint has been applied correctly. The relevant checks depend on the model, approximation, renormalization scheme, data, and observable.
 
 This workflow makes those dependencies explicit; it does not certify physics automatically. A candidate schema or completed merge must not be described as scientific approval of the UV–EFT matching, a Wilson coefficient, or an experimental-acceptance claim.
+
+
+## Central CI
+
+- [Central CI dispatch protocol](docs/CENTRAL_CI_DISPATCH.md)
+- [Central CI migration register](docs/CENTRAL_CI_MIGRATION_REGISTER.md)

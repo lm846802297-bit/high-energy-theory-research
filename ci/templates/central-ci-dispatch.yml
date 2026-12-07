@@ -1,0 +1,29 @@
+name: Dispatch central CI
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  dispatch:
+    if: github.event_name != 'pull_request_target' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.draft == false)
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          TOKEN: ${{ secrets.CENTRAL_CI_DISPATCH_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number || '' }}
+        run: |
+          test -n "$TOKEN"
+          python - <<'PY'
+          import json, os, urllib.request
+          sha=os.environ["SHA"]
+          assert len(sha)==40 and all(c in "0123456789abcdefABCDEF" for c in sha)
+          data={"event_type":"central-ci-request","client_payload":{"repository":os.environ["REPOSITORY"],"sha":sha.lower(),"source_event":os.environ["EVENT"],"pr_number":os.environ["PR"]}}
+          req=urllib.request.Request("https://api.github.com/repos/lm846802297-bit/high-energy-theory-research/dispatches",data=json.dumps(data).encode(),headers={"Authorization":"Bearer "+os.environ["TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},method="POST")
+          urllib.request.urlopen(req,timeout=20).close()
+          PY
