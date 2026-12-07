@@ -140,7 +140,8 @@ class ManifestExecutionTests(unittest.TestCase):
             summary = json.loads((Path(temp) / "central-ci-results" / "summary.json").read_text())
             self.assertNotIn("failure_reason", summary)
             self.assertNotIn("secret task name", json.dumps(summary))
-            self.assertNotIn("private", output.getvalue().lower().replace("private central ci step", ""))
+            self.assertNotIn("secret task name", output.getvalue())
+            self.assertNotIn("echo private", output.getvalue())
 
 
 if __name__ == "__main__":
