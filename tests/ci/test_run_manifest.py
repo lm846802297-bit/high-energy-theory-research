@@ -97,6 +97,8 @@ class ManifestExecutionTests(unittest.TestCase):
                 "PROFILES": "python",
                 "MAX_TIMEOUT": "5",
                 "SOURCE_SHA": "a" * 40,
+                "SOURCE_REPOSITORY": "lm846802297-bit/example",
+                "CENTRAL_COMMIT": "c" * 40,
                 "RUNNER_TEMP": temp,
                 "GITHUB_OUTPUT": str(Path(temp) / "output.txt"),
                 "GITHUB_STEP_SUMMARY": str(Path(temp) / "summary.md"),
@@ -110,6 +112,10 @@ class ManifestExecutionTests(unittest.TestCase):
             summary = json.loads((result_dir / "summary.json").read_text())
             self.assertEqual(summary["status"], "passed")
             self.assertEqual(summary["source_commit"], "a" * 40)
+            self.assertEqual(summary["source_repository"], "lm846802297-bit/example")
+            self.assertEqual(summary["central_commit"], "c" * 40)
+            self.assertEqual(len(summary["manifest_sha256"]), 64)
+            self.assertEqual(len(summary["steps"][0]["command_sha256"]), 64)
 
     def test_private_failure_does_not_export_public_details(self):
         with tempfile.TemporaryDirectory() as temp:
