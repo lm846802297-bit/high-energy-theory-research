@@ -93,16 +93,13 @@ jobs:
           TOKEN: ${{ secrets.CENTRAL_CI_STATUS_TOKEN }}
           REPOSITORY: ${{ needs.validate.outputs.repository }}
           SHA: ${{ needs.validate.outputs.sha }}
-          OUTCOME: ${{ needs.run.outputs.outcome }}
+          STATE: ${{ needs.run.outputs.outcome == 'success' && 'success' || 'failure' }}
           TARGET: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [[ -z "$TOKEN" ]]; then echo "Status token not configured"; exit 0; fi
-          if [[ "$OUTCOME" == success ]]; then state=success; else state=failure; fi
           python - <<'PY'
           import json, os, urllib.request
           body={"state":os.environ["STATE"],"context":"Central CI","description":"Central CI result","target_url":os.environ["TARGET"]}
           req=urllib.request.Request("https://api.github.com/repos/"+os.environ["REPOSITORY"]+"/statuses/"+os.environ["SHA"],data=json.dumps(body).encode(),headers={"Authorization":"Bearer "+os.environ["TOKEN"],"Accept":"application/vnd.github+json","Content-Type":"application/json","X-GitHub-Api-Version":"2022-11-28"},method="POST")
           urllib.request.urlopen(req,timeout=20).close()
           PY
-        env:
-          STATE: ${{ needs.run.outputs.outcome == 'success' && 'success' || 'failure' }}
