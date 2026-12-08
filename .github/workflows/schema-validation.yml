@@ -85,6 +85,11 @@ jobs:
               for job in workflow["jobs"].values():
                   assert isinstance(job.get("steps"), list)
 
+          pr_dispatch = (root / "ci/templates/central-ci-pr-dispatch.yml").read_text(encoding="utf-8")
+          assert 'run.get("head_sha"' in pr_dispatch
+          assert 'run.get("head_repository")' in pr_dispatch
+          assert "pull_requests" not in pr_dispatch
+
           central = (root / ".github/workflows/central-ci-dispatch.yml").read_text(encoding="utf-8")
           for action in re.findall(r"uses:\s*([^\s]+)", central):
               assert re.search(r"@[0-9a-f]{40}$", action), f"Action is not pinned to a full SHA: {action}"
