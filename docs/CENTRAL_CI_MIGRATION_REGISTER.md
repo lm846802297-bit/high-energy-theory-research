@@ -50,3 +50,7 @@ Legacy local push triggers were removed after their central replacements passed.
 ## Pilot credential rotation
 
 The repository owner confirmed the two least-privilege pilot PATs are configured and each is scoped to one repository. Both expire on 2027-01-07; rotate them before expiry and update the corresponding Actions Secrets.
+
+## Per-repository credentials for scale-up
+
+Each onboarded source repository needs its own `CENTRAL_CI_DISPATCH_TOKEN` secret, scoped to Contents: write on the central repository only. The central repository needs a separate `CENTRAL_CI_STATUS_TOKEN_<REPOSITORY_SLUG>` secret for each source repository, scoped to Commit statuses: write on that source repository only. The central status callback selects tokens by exact repository name; it does not share a write-capable token across projects. The current pilot's legacy `CENTRAL_CI_STATUS_TOKEN` remains a three-layer-only fallback until its 2027-01-07 expiry/rotation.
