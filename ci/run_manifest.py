@@ -164,6 +164,7 @@ def main():
                 "LANG": "C.UTF-8",
                 "TMPDIR": str(output / "tmp"),
                 "PYTHONUNBUFFERED": "1",
+                "CI_CENTRAL_ROOT": os.environ.get("GITHUB_WORKSPACE", ""),
             }
             (output / "home").mkdir(exist_ok=True)
             (output / "tmp").mkdir(exist_ok=True)
