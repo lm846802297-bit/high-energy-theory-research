@@ -2,6 +2,7 @@
   "schema_version": 1,
   "owner": "lm846802297-bit",
   "repositories": {
+    "lm846802297-bit/ColliderAgent": {"visibility":"public","allowed_profiles":["python","standards-adoption","structured-results"],"max_timeout_minutes":30},
     "lm846802297-bit/axial-vector": {"visibility":"public","allowed_profiles":["latex","physics-regression","python","standards-adoption","structured-results"],"max_timeout_minutes":60},
     "lm846802297-bit/non-gaussian-multiparticle-production": {"visibility":"public","allowed_profiles":["python","standards-adoption"],"max_timeout_minutes":30},
     "lm846802297-bit/off-shell-vector-polarization": {"visibility":"public","allowed_profiles":["python","standards-adoption"],"max_timeout_minutes":30},
