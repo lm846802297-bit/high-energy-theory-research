@@ -11,7 +11,7 @@ This public register tracks the user's repositories with executable CI workflows
 | non-gaussian-multiparticle-production | Standards-adoption validation | Centralize standards validator | Candidate; Python profile |
 | off-shell-vector-polarization | Standards-adoption validation | Centralize standards validator | Candidate; Python profile |
 | radiative-dark-matter-nuclear-currents | Research-document and standards checks | Centralize document, standards, and structured-result validators | Candidate; Python profile |
-| three-layer-fick-diffusion | Main and supplementary LaTeX build | Centralize manuscript compilation and PDF integrity checks | PR-head central run [#47999592237](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/47999592237) and main-branch central run [#48000397420](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48000397420) both passed; exact source SHAs and commit-status callbacks verified; [PR #11](https://github.com/lm846802297-bit/three-layer-fick-diffusion/pull/11) merged; legacy workflow retained for automatic PR events and research-branch pushes while `pull_request_target` startup failure is resolved |
+| three-layer-fick-diffusion | Main and supplementary LaTeX build | Centralize manuscript compilation and PDF integrity checks | PR-head run [#47999592237](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/47999592237), main run [#48000397420](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48000397420), and research-branch push run [#48002088912](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48002088912) all passed on exact source SHAs with successful status callbacks; [PR #11](https://github.com/lm846802297-bit/three-layer-fick-diffusion/pull/11) and research-branch onboarding [PR #17](https://github.com/lm846802297-bit/three-layer-fick-diffusion/pull/17) merged; local push triggers removed in [PR #18](https://github.com/lm846802297-bit/three-layer-fick-diffusion/pull/18) and [PR #19](https://github.com/lm846802297-bit/three-layer-fick-diffusion/pull/19); local PR build retained as fallback while automatic `pull_request_target` startup failure is resolved |
 | xsm-electroweak-transition | Tests and standards-adoption validation | Centralize software tests and standards validation | Candidate; Python profile |
 | research-compute-control | Windows/GPU diagnostics and native data-generation jobs | Keep hardware diagnostics and primary compute local | Excluded from generic central CI |
 
@@ -34,9 +34,9 @@ Private repositories are tracked only in the private allowlist and private onboa
 
 ## Activation prerequisites
 
-The central dispatcher is merged on main at `400753bf1d8a78e5e333d1a11afa433878a52a37`. The pilot owner has confirmed both narrowly scoped secrets are configured. Manual run #47993766168 passed on source SHA `5a36ed6ca123ba771493cc7d612a8d803260d3af` and posted a `success` commit status. The source-side `repository_dispatch` event adapter remains to be exercised. The two PATs expire on 2027-01-07 and must be rotated before expiry.
+The central dispatcher is merged on main at `400753bf1d8a78e5e333d1a11afa433878a52a37`. The pilot owner has confirmed both narrowly scoped secrets are configured. Source-side `workflow_dispatch` to central `repository_dispatch` passed for the PR head, the main-branch push path passed, and the research-branch push path passed. All three exact source commits received successful `Central CI` statuses. The two PATs expire on 2027-01-07 and must be rotated before expiry.
 
-Do not disable the original project workflow until the source-event dispatch path has also passed and the central run has been observed on the PR and a main-branch commit.
+The legacy push trigger has been removed from the research branch and default-branch workflow definitions after the central research-branch run passed. The legacy pull_request build for PRs targeting main remains active because automatic source-side `pull_request_target` runs still fail before job creation. Retire that last local trigger only after a trusted central PR-dispatch replacement passes on an actual PR.
 
 ## Acceptance
 - Dispatch carries the exact 40-character source SHA and central checkout verifies it.
@@ -44,7 +44,7 @@ Do not disable the original project workflow until the source-event dispatch pat
 - Project commands receive no dispatch, private-read, or status token.
 - Private logs and artifacts are not published to the public central repository.
 - The source commit receives a Central CI status.
-- Existing CI is disabled only after end-to-end central execution passes.
+- Retire each legacy trigger only after its central replacement passes on the corresponding event and exact source SHA.
 - Primary scientific calculations, production scans, hardware diagnostics, deployments, and release workflows remain in their appropriate execution environments.
 
 ## Pilot credential rotation
