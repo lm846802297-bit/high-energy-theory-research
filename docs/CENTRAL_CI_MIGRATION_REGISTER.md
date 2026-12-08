@@ -11,7 +11,7 @@ This public register tracks the user's repositories with executable CI workflows
 | non-gaussian-multiparticle-production | Standards-adoption validation | Centralize standards validator | Candidate; Python profile |
 | off-shell-vector-polarization | Standards-adoption validation | Centralize standards validator | Candidate; Python profile |
 | radiative-dark-matter-nuclear-currents | Research-document and standards checks | Centralize document, standards, and structured-result validators | Candidate; Python profile |
-| three-layer-fick-diffusion | Main and supplementary LaTeX build | Centralize manuscript compilation and PDF integrity checks | Manual central pilot passed in [run #47993766168](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/47993766168); exact source SHA and status callback verified; [PR #11](https://github.com/lm846802297-bit/three-layer-fick-diffusion/pull/11) remains draft; source-event dispatch test pending |
+| three-layer-fick-diffusion | Main and supplementary LaTeX build | Centralize manuscript compilation and PDF integrity checks | Manual central pilot passed in [run #47993766168](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/47993766168); exact source SHA and status callback verified; automatic `pull_request_target` attempts returned `startup_failure` with zero jobs; source-side manual `workflow_dispatch` fallback is ready; [PR #11](https://github.com/lm846802297-bit/three-layer-fick-diffusion/pull/11) remains draft and original LaTeX CI remains active |
 | xsm-electroweak-transition | Tests and standards-adoption validation | Centralize software tests and standards validation | Candidate; Python profile |
 | research-compute-control | Windows/GPU diagnostics and native data-generation jobs | Keep hardware diagnostics and primary compute local | Excluded from generic central CI |
 
@@ -46,3 +46,7 @@ Do not disable the original project workflow until the source-event dispatch pat
 - The source commit receives a Central CI status.
 - Existing CI is disabled only after end-to-end central execution passes.
 - Primary scientific calculations, production scans, hardware diagnostics, deployments, and release workflows remain in their appropriate execution environments.
+
+## Pilot credential rotation
+
+The repository owner confirmed the two least-privilege pilot PATs are configured and each is scoped to one repository. Both expire on 2027-01-07; rotate them before expiry and update the corresponding Actions Secrets.
