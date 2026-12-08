@@ -95,7 +95,7 @@ class ManifestExecutionTests(unittest.TestCase):
                 "schema_version": 1,
                 "profile": "python",
                 "timeout_minutes": 5,
-                "steps": [{"name": "write result", "run": "printf 'ok\\n' > result.txt; printf '%s' \\"$CI_CENTRAL_ROOT\\" > central-root.txt", "timeout_minutes": 1}],
+                "steps": [{"name": "write result", "run": "printf 'ok\\n' > result.txt; python -c \"import os; open('central-root.txt','w').write(os.environ['CI_CENTRAL_ROOT'])\"", "timeout_minutes": 1}],
                 "artifacts": ["result.txt", "central-root.txt"],
             }), encoding="utf-8")
             env = {
@@ -117,6 +117,7 @@ class ManifestExecutionTests(unittest.TestCase):
             self.assertEqual(caught.exception.code, 0)
             result_dir = Path(temp) / "central-ci-results"
             self.assertEqual((result_dir / "artifacts" / "result.txt").read_text(), "ok\n")
+            self.assertEqual((result_dir / "artifacts" / "central-root.txt").read_text(), str(central))
             summary = json.loads((result_dir / "summary.json").read_text())
             self.assertEqual(summary["status"], "passed")
             self.assertEqual(summary["source_commit"], "a" * 40)
