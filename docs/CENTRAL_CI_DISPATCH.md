@@ -18,6 +18,8 @@ The trusted `workflow_run` dispatcher never checks out or executes PR code. Fork
 
 Copy `ci/templates/central-ci.json` to the source repository root as `.central-ci.json`. Its profile must be centrally allowlisted. The manifest defines commands, working directories, timeouts, and optional non-secret environment variables. Never put credentials in it.
 
+For `xsm-electroweak-transition`, the central dispatcher provisions Python 3.13 using a pinned `actions/setup-python` revision before running the manifest. The condition is limited to that exact repository; existing repositories retain their previous toolchain setup. The manifest remains responsible for recording its Python environment and checking the requested interpreter version.
+
 ## Secrets
 
 - `CENTRAL_CI_DISPATCH_TOKEN`: source-repository secret; fine-grained token with Contents: write only on the central repository.
