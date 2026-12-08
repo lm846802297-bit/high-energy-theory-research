@@ -10,7 +10,7 @@ Install these three files on the source repository's default branch:
 
 1. `ci/templates/central-ci-dispatch.yml` → `.github/workflows/central-ci-dispatch.yml`. This handles filtered pushes and operator-triggered exact-SHA manual dispatch.
 2. `ci/templates/central-ci-pr-signal.yml` → `.github/workflows/central-ci-pr-signal.yml`. This is the PR entry point. It uses `pull_request`, has `permissions: {}`, no secrets, no checkout, and emits only a fixed signal for manifest/manuscript changes.
-3. `ci/templates/central-ci-pr-dispatch.yml` → `.github/workflows/central-ci-pr-dispatch.yml`. This trusted `workflow_run` workflow runs from the default branch after the PR signal completes. It verifies the signal workflow path, PR event, base branch, same-repository head, and exact PR head SHA, then sends `repository_dispatch`.
+3. `ci/templates/central-ci-pr-dispatch.yml` → `.github/workflows/central-ci-pr-dispatch.yml`. This trusted `workflow_run` workflow runs from the default branch after the PR signal completes. It verifies the signal workflow path, PR event, same-repository head repository, and exact 40-character `workflow_run.head_sha`, then sends `repository_dispatch`. The PR signal workflow itself restricts events to PRs targeting `main`. Using `head_sha` avoids depending on `workflow_run.pull_requests`, which GitHub may leave empty for some completed/merged PR runs.
 
 The trusted `workflow_run` dispatcher never checks out or executes PR code. Fork PRs are skipped by the central dispatcher; retain an appropriate local no-secret check for forks if the project needs fork validation. For new projects, merge the adapter workflows into the default branch before expecting PR events to trigger central CI.
 
