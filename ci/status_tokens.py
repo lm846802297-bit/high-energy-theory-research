@@ -1,6 +1,7 @@
 """Least-privilege status-token selection for registered source repositories."""
 
 STATUS_TOKEN_ENV = {
+    "lm846802297-bit/ColliderAgent": "TOKEN_COLLIDER_AGENT",
     "lm846802297-bit/axial-vector": "TOKEN_AXIAL_VECTOR",
     "lm846802297-bit/non-gaussian-multiparticle-production": "TOKEN_NON_GAUSSIAN_MULTIPARTICLE_PRODUCTION",
     "lm846802297-bit/off-shell-vector-polarization": "TOKEN_OFF_SHELL_VECTOR_POLARIZATION",
