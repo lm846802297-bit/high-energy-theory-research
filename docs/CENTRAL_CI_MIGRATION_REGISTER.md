@@ -34,9 +34,9 @@ Private repositories are tracked only in the private allowlist and private onboa
 
 ## Activation prerequisites
 
-The central dispatcher is merged on main at `400753bf1d8a78e5e333d1a11afa433878a52a37`. The pilot owner has confirmed both narrowly scoped secrets are configured. Source-side `workflow_dispatch` to central `repository_dispatch` passed for the PR head, the main-branch push path passed, and the research-branch push path passed. All three exact source commits received successful `Central CI` statuses. The two PATs expire on 2027-01-07 and must be rotated before expiry.
+The central dispatcher is merged on main at `400753bf1d8a78e5e333d1a11afa433878a52a37`. The pilot owner has confirmed both narrowly scoped secrets are configured. Source-side manual dispatch, main-branch push, research-branch push, and the trusted PR `workflow_run` bridge all passed. Four exact source commits received successful `Central CI` statuses. The two PATs expire on 2027-01-07 and must be rotated before expiry.
 
-The legacy push trigger has been removed from the research branch and default-branch workflow definitions after the central research-branch run passed. The legacy pull_request build for PRs targeting main remains active because automatic source-side `pull_request_target` runs still fail before job creation. Retire that last local trigger only after a trusted central PR-dispatch replacement passes on an actual PR.
+Legacy local push triggers were removed after their central replacements passed. The local same-repository PR build was retired in PR #26 after the trusted PR workflow-run bridge passed on a real PR head SHA. The local LaTeX workflow remains available for fork PRs and manual builds.
 
 ## Acceptance
 - Dispatch carries the exact 40-character source SHA and central checkout verifies it.
