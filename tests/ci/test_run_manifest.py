@@ -88,13 +88,15 @@ class ManifestExecutionTests(unittest.TestCase):
     def test_public_manifest_executes_and_exports_artifact(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "source"
+            central = Path(temp) / "central"
             root.mkdir()
+            central.mkdir()
             (root / ".central-ci.json").write_text(json.dumps({
                 "schema_version": 1,
                 "profile": "python",
                 "timeout_minutes": 5,
-                "steps": [{"name": "write result", "run": "printf 'ok\\n' > result.txt", "timeout_minutes": 1}],
-                "artifacts": ["result.txt"],
+                "steps": [{"name": "write result", "run": "printf 'ok\\n' > result.txt; python -c \"import os; open('central-root.txt','w').write(os.environ['CI_CENTRAL_ROOT'])\"", "timeout_minutes": 1}],
+                "artifacts": ["result.txt", "central-root.txt"],
             }), encoding="utf-8")
             env = {
                 "SOURCE": str(root),
@@ -104,6 +106,7 @@ class ManifestExecutionTests(unittest.TestCase):
                 "SOURCE_SHA": "a" * 40,
                 "SOURCE_REPOSITORY": "lm846802297-bit/example",
                 "CENTRAL_COMMIT": "c" * 40,
+                "GITHUB_WORKSPACE": str(central),
                 "RUNNER_TEMP": temp,
                 "GITHUB_OUTPUT": str(Path(temp) / "output.txt"),
                 "GITHUB_STEP_SUMMARY": str(Path(temp) / "summary.md"),
@@ -114,6 +117,7 @@ class ManifestExecutionTests(unittest.TestCase):
             self.assertEqual(caught.exception.code, 0)
             result_dir = Path(temp) / "central-ci-results"
             self.assertEqual((result_dir / "artifacts" / "result.txt").read_text(), "ok\n")
+            self.assertEqual((result_dir / "artifacts" / "central-root.txt").read_text(), str(central))
             summary = json.loads((result_dir / "summary.json").read_text())
             self.assertEqual(summary["status"], "passed")
             self.assertEqual(summary["source_commit"], "a" * 40)
