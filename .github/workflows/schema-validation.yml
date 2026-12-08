@@ -91,6 +91,9 @@ jobs:
           assert "pull_requests" not in pr_dispatch
 
           central = (root / ".github/workflows/central-ci-dispatch.yml").read_text(encoding="utf-8")
+          assert "Set up Python 3.12.14 for Axial-vector" in central
+          assert "Set up Python 3.13.5 for Axial-vector" in central
+          assert central.count("needs.validate.outputs.repository == 'lm846802297-bit/axial-vector'") == 2
           for action in re.findall(r"uses:\s*([^\s]+)", central):
               assert re.search(r"@[0-9a-f]{40}$", action), f"Action is not pinned to a full SHA: {action}"
           print("Central CI workflow YAML, registry, manifest schema/template, and action SHA pins: PASS")
