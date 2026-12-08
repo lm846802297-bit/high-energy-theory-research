@@ -11,7 +11,7 @@ This public register tracks the user's repositories with executable CI workflows
 | non-gaussian-multiparticle-production | Standards-adoption validation | Centralize standards validator | Candidate; Python profile |
 | off-shell-vector-polarization | Standards-adoption validation | Centralize standards validator | Candidate; Python profile |
 | radiative-dark-matter-nuclear-currents | Research-document and standards checks | Centralize document, standards, and structured-result validators | Candidate; Python profile |
-| three-layer-fick-diffusion | Main and supplementary LaTeX build | Centralize manuscript compilation and PDF integrity checks | Pilot adapter and manifest staged in [PR #11](https://github.com/lm846802297-bit/three-layer-fick-diffusion/pull/11); waiting for activation secrets |
+| three-layer-fick-diffusion | Main and supplementary LaTeX build | Centralize manuscript compilation and PDF integrity checks | Manual central pilot passed in [run #47993766168](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/47993766168); exact source SHA and status callback verified; [PR #11](https://github.com/lm846802297-bit/three-layer-fick-diffusion/pull/11) remains draft; source-event dispatch test pending |
 | xsm-electroweak-transition | Tests and standards-adoption validation | Centralize software tests and standards validation | Candidate; Python profile |
 | research-compute-control | Windows/GPU diagnostics and native data-generation jobs | Keep hardware diagnostics and primary compute local | Excluded from generic central CI |
 
@@ -34,11 +34,9 @@ Private repositories are tracked only in the private allowlist and private onboa
 
 ## Activation prerequisites
 
-The central dispatcher is merged on main at `400753bf1d8a78e5e333d1a11afa433878a52a37`. The first downstream pilot remains draft until:
-- Central `CENTRAL_CI_STATUS_TOKEN` has Commit statuses: write for the pilot repository.
-- Pilot `CENTRAL_CI_DISPATCH_TOKEN` has Contents: write on the central repository.
+The central dispatcher is merged on main at `400753bf1d8a78e5e333d1a11afa433878a52a37`. The pilot owner has confirmed both narrowly scoped secrets are configured. Manual run #47993766168 passed on source SHA `5a36ed6ca123ba771493cc7d612a8d803260d3af` and posted a `success` commit status. The source-side `repository_dispatch` event adapter remains to be exercised. The two PATs expire on 2027-01-07 and must be rotated before expiry.
 
-The available GitHub connector cannot manage repository Secrets; configure them in GitHub Settings. Do not disable any existing project workflow until the central run passes on the exact source commit.
+Do not disable the original project workflow until the source-event dispatch path has also passed and the central run has been observed on the PR and a main-branch commit.
 
 ## Acceptance
 - Dispatch carries the exact 40-character source SHA and central checkout verifies it.
