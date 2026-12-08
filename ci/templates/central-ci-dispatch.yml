@@ -1,12 +1,5 @@
 name: Dispatch central CI
 on:
-  pull_request_target:
-    branches: [main]
-    paths:
-      - ".central-ci.json"
-      - "manuscript/**"
-      - ".github/workflows/central-ci-dispatch.yml"
-    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
     paths:
