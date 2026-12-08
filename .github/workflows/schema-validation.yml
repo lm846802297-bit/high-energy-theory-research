@@ -75,6 +75,8 @@ jobs:
           for relative in (
               ".github/workflows/central-ci-dispatch.yml",
               "ci/templates/central-ci-dispatch.yml",
+              "ci/templates/central-ci-pr-signal.yml",
+              "ci/templates/central-ci-pr-dispatch.yml",
           ):
               workflow = yaml.load((root / relative).read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
               assert isinstance(workflow, dict) and isinstance(workflow.get("jobs"), dict)
