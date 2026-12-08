@@ -21,11 +21,11 @@ Copy `ci/templates/central-ci.json` to the source repository root as `.central-c
 ## Secrets
 
 - `CENTRAL_CI_DISPATCH_TOKEN`: source-repository secret; fine-grained token with Contents: write only on the central repository.
-- `CENTRAL_CI_STATUS_TOKEN`: central-repository secret; Commit statuses: write only on onboarded source repositories.
+- `CENTRAL_CI_STATUS_TOKEN_<REPOSITORY>`: one central-repository secret per source repository; each fine-grained PAT has Commit statuses: write on exactly that one source repository. Use the uppercase repository slug with hyphens replaced by underscores, for example `CENTRAL_CI_STATUS_TOKEN_AXIAL_VECTOR` or `CENTRAL_CI_STATUS_TOKEN_THREE_LAYER_FICK_DIFFUSION`. The legacy `CENTRAL_CI_STATUS_TOKEN` is temporarily accepted only as a fallback for the three-layer pilot.
 - `CENTRAL_CI_PRIVATE_READ_TOKEN`: Contents: read only on onboarded private source repositories.
 - `CENTRAL_CI_PRIVATE_REPOSITORIES`: JSON allowlist for private repositories. Private repository names remain outside the public registry.
 
-Private logs and artifacts are not uploaded to the public central repository. Project test commands receive no dispatch token, status token, or private source-read token. The private read token is scoped to the private checkout step.
+Private logs and artifacts are not uploaded to the public central repository. Project test commands receive no dispatch token, status token, or private source-read token. The private read token is scoped to the private checkout step. The status-report job selects a token by exact repository name and never reuses one repository's token for another repository.
 
 ## Scope
 
