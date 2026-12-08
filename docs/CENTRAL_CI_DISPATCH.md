@@ -1,6 +1,6 @@
 # Central CI Dispatch
 
-**Status:** staged implementation; downstream projects are not yet onboarded.
+**Status:** active on `main`; the first downstream manual-dispatch pilot has passed. The source-side event adapter is awaiting its separate `repository_dispatch` trigger test.
 
 The central repository accepts a `repository_dispatch` event named `central-ci-request`. Its payload contains `repository` and the full 40-character `sha`. The central workflow checks the repository against `ci/repositories.json` or the private allowlist secret, checks out the exact SHA, and verifies `git rev-parse HEAD`.
 
@@ -27,4 +27,4 @@ Centralize syntax, unit/regression/integration tests, schema and provenance chec
 
 ## Rollout
 
-Initial public allowlist: axial-vector, non-gaussian-multiparticle-production, off-shell-vector-polarization, radiative-dark-matter-nuclear-currents, three-layer-fick-diffusion, and xsm-electroweak-transition. Registration does not mean migration is complete. Add the manifest and adapter, configure secrets, verify the central status on a test commit, and only then disable the corresponding old CI workflow.
+Initial public allowlist: axial-vector, non-gaussian-multiparticle-production, off-shell-vector-polarization, radiative-dark-matter-nuclear-currents, three-layer-fick-diffusion, and xsm-electroweak-transition. Registration does not mean migration is complete. The `three-layer-fick-diffusion` manual pilot passed in [central run #47993766168](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/47993766168): exact source SHA checkout, manifest execution, main/supplementary LaTeX builds, artifact upload, and source commit status callback. The PR remains draft and the original project workflow remains enabled. The next test is the source adapter's event-driven `repository_dispatch` path.
