@@ -52,6 +52,7 @@ This section applies whenever a completed research stage, collaborator handoff, 
 7. **Verify from GitHub after upload.** Inspect the committed tree and confirm all expected paths. Retrieve the original archive and each extracted file (or retrieve a deterministic remote inventory in batches), then recompute SHA-256 and compare byte-for-byte identities with the local manifest. Verify file count, sizes, archive hash, and extracted-file hashes. Record the remote commit SHA, verification date, retrieval method, and result.
 8. **Provide a navigation index.** Each stage has a README linking to its original archive, extracted contents, manifest, checksum ledger, calculation record, and manuscript snapshot where applicable. A project-level master manifest/index lists every stage and its current archive state.
 9. **Keep source and generated bundles distinct.** Do not confuse an original received ZIP with a newly generated convenience ZIP. A generated ZIP may be kept as a frozen handoff snapshot when useful, but its exact source tree must also be committed and independently hashed.
+10. Use the reusable [stage README template](../templates/research-archive-stage-README.md) and [archive manifest template](../templates/research-archive-manifest.json), adapting project-specific fields without removing the required identity, inventory, checksum, environment, and remote-verification records.
 
 ### 2B.1 Archive-state vocabulary
 
