@@ -1,0 +1,97 @@
+{
+  "manifest_version": "1.0.0",
+  "archive_id": "REPLACE_WITH_STABLE_STAGE_OR_BUNDLE_ID",
+  "project": {
+    "name": "REPLACE_WITH_PROJECT_NAME",
+    "repository": "owner/repository",
+    "canonical_branch_or_commit": "FULL_COMMIT_SHA_OR_BRANCH"
+  },
+  "stage": {
+    "id": "REPLACE_WITH_STAGE_ID",
+    "title": "REPLACE_WITH_STAGE_TITLE",
+    "status": "LOCAL_ONLY",
+    "completed_at": "YYYY-MM-DD",
+    "readme": "README.md"
+  },
+  "source_archive": {
+    "filename": "source-bundle.zip",
+    "kind": "original_received_archive",
+    "source_or_provider": "REPLACE_WITH_SOURCE",
+    "source_revision_or_delivery_id": null,
+    "format": "zip",
+    "bytes": 0,
+    "sha256": "64_LOWERCASE_HEX_CHARACTERS",
+    "archive_entry_count": 0,
+    "regular_file_count": 0
+  },
+  "extraction": {
+    "destination": "extracted/",
+    "tool": "REPLACE_WITH_TOOL",
+    "tool_version": "REPLACE_WITH_VERSION",
+    "command": "REPLACE_WITH_EXACT_COMMAND",
+    "completed_at": "YYYY-MM-DDThh:mm:ssZ",
+    "regular_file_count": 0,
+    "total_extracted_bytes": 0,
+    "preserve_paths": true,
+    "preserve_file_bytes": true
+  },
+  "files": [
+    {
+      "path": "extracted/path/to/file.ext",
+      "bytes": 0,
+      "sha256": "64_LOWERCASE_HEX_CHARACTERS",
+      "role": "source|input|native_output|plot|report|log|manifest|other"
+    }
+  ],
+  "excluded_entries": [],
+  "checksums_file": "SHA256SUMS",
+  "source_fingerprints": {
+    "source_commit": "FULL_40_CHARACTER_COMMIT_SHA",
+    "source_files": []
+  },
+  "execution_environment": {
+    "os": "REPLACE_WITH_OS",
+    "kernel_or_build": "REPLACE_WITH_VERSION",
+    "architecture": "REPLACE_WITH_ARCH",
+    "cpu": "REPLACE_WITH_CPU",
+    "visible_cpu_count": 0,
+    "memory_bytes": 0,
+    "runtime": "REPLACE_WITH_RUNTIME_AND_VERSION",
+    "packages": {},
+    "hardware_accelerators_used": []
+  },
+  "calculation": {
+    "commands": [],
+    "parameters": {},
+    "units_and_conventions": {},
+    "numerical_settings": {},
+    "random_seeds": {},
+    "acceptance_criteria": []
+  },
+  "outputs": [],
+  "validation": {
+    "checks": [],
+    "convergence_and_error_analysis": [],
+    "independent_physical_validation": [],
+    "failed_or_unrun_checks": []
+  },
+  "github_archive": {
+    "repository": "owner/repository",
+    "branch": "archive-branch",
+    "commit": null,
+    "original_archive_path": "source-bundle.zip",
+    "extracted_root": "extracted/",
+    "remote_tree_inventory_checked": false,
+    "remote_readback_checked": false,
+    "remote_readback_date": null,
+    "remote_file_count": 0,
+    "remote_total_bytes": 0,
+    "all_sha256_match": false,
+    "verification_record": null
+  },
+  "archive_status": {
+    "value": "LOCAL_ONLY",
+    "missing_items": [],
+    "exception": null
+  }
+}

@@ -27,7 +27,7 @@
 8. 可复用的研究 Skill 从 [SKILL.md](skills/high-energy-theory-research/SKILL.md) 开始，再阅读其参考指南。
 9. 修改候选 Schema 前，先检查[仓库状态](docs/REPOSITORY_STATUS.md)、[未解决问题](docs/OPEN_ISSUES.md)和[规范决策登记表](docs/governance/DECISION_REGISTER.md)。
 10. 阅读 [v1.6.5 设计基线](docs/design/high-energy-theory-research-Skill-v1.6.5.md)、[v1.6.7 设计与实现整合报告](docs/design/high-energy-theory-research-Skill-v1.6.7.md)，以及 [v1.6.6 Artifact 身份候选澄清](schema/v1.4.3.7/audit/高能理论物理研究-Skill-详细设计文档-v1.6.6-Artifact身份语义候选修订.md)。
-11. 提交数值结果、运行清单和验证证据时，必须遵守[计算结果归档规范](docs/CALCULATION_RESULT_ARCHIVAL_POLICY.zh-CN.md)。
+11. 提交数值结果、运行清单和验证证据时，必须遵守[计算结果归档规范](docs/CALCULATION_RESULT_ARCHIVAL_POLICY.zh-CN.md)，包括原始压缩包与完整解压目录同时归档、阶段 Manifest 和 GitHub 远端重新获取核验；使用[归档 Manifest](templates/research-archive-manifest.json)和[阶段 README](templates/research-archive-stage-README.md)模板。
 12. 必须遵守[科研计算执行规范](RESEARCH_COMPUTE_POLICY.md)：普通 GPT 聊天模式使用 ChatGPT Linux；Codex/Work 可使用 Windows 本地环境或 GPT 管理的云端计算机；GitHub 负责长期归档，Actions 只负责独立验证。
 13. 每项实质性研究任务开始前，填写[研究任务单模板](templates/research-task-brief.zh-CN.md)，遵循[任务交接规范](docs/RESEARCH_TASK_HANDOFF_STANDARD.zh-CN.md)，并选择适用的[科研质量门](docs/governance/RESEARCH_QUALITY_GATE.zh-CN.md)。
 14. 实质性科研 PR 默认使用 [Merge Commit 合并策略](docs/governance/GIT_MERGE_POLICY.md)，保留有科研追溯价值的独立提交。
@@ -45,7 +45,7 @@
 - **`projects/`** — 顶层项目注册表及项目/工作流层级；目前只承担导航元数据功能。
 - **`docs/USER_GUIDE.md`** — 项目设置、研究变更、计算证据、验证和迁移纪律的详细操作手册；另有[中文版本](docs/USER_GUIDE.zh-CN.md)。
 - **`RESEARCH_COMPUTE_POLICY.md`** — 主计算、GitHub 归档和 Actions 独立验证三者职责分离的强制规范。
-- **`docs/CALCULATION_RESULT_ARCHIVAL_POLICY.zh-CN.md`** — 数值结果原生文件归档、运行来源、校验和、大文件存储及远端核对的强制规范；另有[英文版](docs/CALCULATION_RESULT_ARCHIVAL_POLICY.md)。
+- **`docs/CALCULATION_RESULT_ARCHIVAL_POLICY.zh-CN.md`** — 原生数值结果、原始压缩包与完整解压目录同时归档、阶段 Manifest/状态、运行溯源、校验和、大文件存储及 GitHub 远端重新获取核验的强制规范；另有[英文版](docs/CALCULATION_RESULT_ARCHIVAL_POLICY.md)。
 - **`docs/GENERATED_FIGURE_AND_REPORT_POLICY.zh-CN.md`** — 归档图件源数据和绘图程序、日常 PDF/PNG/SVG 按需生成的共享规范；另有[英文版](docs/GENERATED_FIGURE_AND_REPORT_POLICY.md)。
 - **`docs/PROJECT_REGISTRY_AUDIT.md`** — 第一阶段注册表/路径预审的范围与证据，明确记录尚未执行的测试和未来文件迁移的限制。
 - **`docs/review-checklist.md`** — 科学变更及其与论文同步时的审查项目。
