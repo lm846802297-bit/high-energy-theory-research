@@ -44,7 +44,7 @@ Every arrow should be traceable. A change to an upstream assumption or formula m
 - **projects/** — top-level project registry and project/workstream hierarchy; navigation metadata only at this stage.
 - **docs/USER_GUIDE.md** — detailed operating manual for project setup, research changes, calculation evidence, validation, and migration discipline.
 - **RESEARCH_COMPUTE_POLICY.md** — normative separation of primary computation, GitHub archival, and independent Actions verification.
-- **docs/CALCULATION_RESULT_ARCHIVAL_POLICY.md** — mandatory rules for native/uncompressed outputs, run provenance, checksums, large-file storage, and remote verification; see the [Chinese version](docs/CALCULATION_RESULT_ARCHIVAL_POLICY.zh-CN.md).
+- **docs/CALCULATION_RESULT_ARCHIVAL_POLICY.md** — mandatory rules for native outputs, original-plus-extracted research bundle archival, stage manifests/archive states, run provenance, checksums, large-file storage, and remote read-back verification; see the [Chinese version](docs/CALCULATION_RESULT_ARCHIVAL_POLICY.zh-CN.md).
 - **docs/PROJECT_REGISTRY_AUDIT.md** — scope and evidence of the Phase A registry/path pre-audit, including explicit limits on unrun tests and future file migration.
 - **docs/review-checklist.md** — checks for scientific changes and manuscript synchronization.
 - **docs/design/** — retained design baseline and consolidated implementation report.
