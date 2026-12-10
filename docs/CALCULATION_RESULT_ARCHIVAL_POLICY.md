@@ -29,6 +29,45 @@ Follow the existing project/workstream layout and record conventions. Do not cre
 
 Apply the separate [Generated Figure and Report Artifact Policy](GENERATED_FIGURE_AND_REPORT_POLICY.md) to rendered plots, multi-panel figures, annotated PDFs, and combined figure reports. The default is to archive the scientific data, reference curves, plotting/assembly source, configuration, dependencies, provenance, and hashes, then regenerate routine PDF/PNG/SVG outputs when needed. Do not commit every preview or intermediate rendering. Archive an exact rendered snapshot only when it is a frozen manuscript/report deliverable, a formally approved milestone, required by an external process, or cannot be faithfully regenerated. Preserve its source data and generation provenance alongside it. This rule clarifies the treatment of reproducible presentation derivatives; it does not relax the native-data and run-provenance requirements above.
 
+## 2B. Archive-bundle intake: preserve the original and commit the complete extracted tree
+
+This section applies whenever a completed research stage, collaborator handoff, ChatGPT/local-runner bundle, frozen manuscript package, or other archival deliverable is supplied as ZIP/TAR (or an equivalent container). It defines a stricter, stage-oriented archival path in addition to the native-result rules above.
+
+1. **Preserve both forms.** Retain the exact received/original archive as an immutable provenance object and commit the complete extracted file tree beside it. The original archive is retained to preserve the exact handoff/container identity; the extracted tree is the directly inspectable and reusable repository copy. Neither substitutes for the other.
+2. **Use one stage directory.** A recommended layout is:
+   \`\`\`text
+   research/<topic>/<stage-id>/
+     README.md
+     MANIFEST.json
+     SHA256SUMS
+     source-bundle.zip
+     extracted/
+       <all original archive paths and files>
+   \`\`\`
+   Preserve the archive's internal relative paths under \`extracted/\`. Project-specific repositories may use an existing canonical layout, but the archive, extracted tree, stage README, manifest, and checksum ledger must remain discoverable together.
+3. **Extract completely and safely.** Inventory all regular files before extraction; include hidden files and nested directories. Preserve filenames, relative paths, bytes, line endings, precision, units, and metadata where the storage format permits. Reject path traversal, absolute paths, duplicate normalized paths, unexpected links, and unsafe special files. Record encrypted, unsupported, corrupt, or intentionally excluded entries explicitly; never silently skip them.
+4. **Record the source archive identity.** Record original filename, source/provider, source revision or delivery ID when known, byte size, SHA-256, archive format, extraction tool/version, exact extraction command, extraction timestamp, and archive entry/file counts. A locally regenerated ZIP is not the original source archive; label it as a generated freeze bundle and retain the exact source files from which it was made.
+5. **Hash every extracted file.** Create a stage-local \`SHA256SUMS\` from the exact extracted bytes. The manifest must record expected regular-file count, total extracted bytes, paths, per-file sizes and SHA-256 values, and any exclusions with reasons. The archive's own SHA-256 is recorded separately.
+6. **Commit actual files.** Commit the original archive and every extracted file to the project repository when size, licensing, and repository policy permit. For large binaries, use Git LFS or durable versioned object storage as specified in §3; the manifest and retrieval instructions remain in Git. A pointer, expiring Actions artifact, or local-only file is not the archived binary.
+7. **Verify from GitHub after upload.** Inspect the committed tree and confirm all expected paths. Retrieve the original archive and each extracted file (or retrieve a deterministic remote inventory in batches), then recompute SHA-256 and compare byte-for-byte identities with the local manifest. Verify file count, sizes, archive hash, and extracted-file hashes. Record the remote commit SHA, verification date, retrieval method, and result.
+8. **Provide a navigation index.** Each stage has a README linking to its original archive, extracted contents, manifest, checksum ledger, calculation record, and manuscript snapshot where applicable. A project-level master manifest/index lists every stage and its current archive state.
+9. **Keep source and generated bundles distinct.** Do not confuse an original received ZIP with a newly generated convenience ZIP. A generated ZIP may be kept as a frozen handoff snapshot when useful, but its exact source tree must also be committed and independently hashed.
+
+### 2B.1 Archive-state vocabulary
+
+Use these exact states in the stage manifest and project-level master manifest:
+
+- \`LOCAL_ONLY\`: the archive and/or extracted files exist only in a local or temporary environment.
+- \`PARTIALLY_ARCHIVED\`: some files are committed, but one or more expected archive/extracted files, manifests, or checks are missing.
+- \`GITHUB_ARCHIVED_UNVERIFIED\`: all expected objects appear in the remote repository/storage, but full remote read-back hash verification has not passed.
+- \`GITHUB_ARCHIVED_VERIFIED\`: the original archive (or an explicitly approved documented source-archive exception), complete extracted tree, manifests, checksums, and required remote read-back checks all pass.
+
+The unqualified word **archived** means \`GITHUB_ARCHIVED_VERIFIED\`. If any required object or check is missing, report the precise state and missing items. A successful commit, tree listing, CI artifact, or local extraction alone does not qualify as verified archival.
+
+### 2B.2 Narrow exceptions
+
+If redistribution of the original archive or an extracted member is prohibited, or the archive exceeds available repository storage, do not silently omit it. Record the legal/storage reason, exact filename, byte size, SHA-256, immutable external object/version ID and retrieval instructions where permitted, and the set of extracted members that can be committed. An exception must be explicit in the manifest and reviewed under the project's normal PR process. The stage cannot be marked \`GITHUB_ARCHIVED_VERIFIED\` until every required, legally archivable object is remotely retrievable and hash-verified.
+
 ## 3. Large or restricted files
 
 - Commit directly to Git when file size, licensing, and repository policy permit.
