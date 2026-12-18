@@ -101,3 +101,22 @@ Report four statuses separately: **computed**, **archived**, **numerically valid
 - **GitHub Actions：** 仅承担 CI、回归测试、选定基准点独立复算和跨平台交叉验证，不替代主计算，也不作为继续科研的前置条件。
 
 每项重要计算都必须记录精确源码版本、输入及哈希、命令、参数、环境、输出和实际执行的验证。分别报告计算完成、结果归档、数值验证和物理验证状态。Actions 失败不应阻断当前执行环境中可行的主计算；所选环境不可用时，可以明确记录并经批准切换到 ChatGPT Linux、Windows 本地或 GPT 云端计算机，但不能悄悄把 Actions 改作主计算环境。
+
+
+## 8. Incremental computation and immediate archival / 增量计算与即时归档
+
+This section is a mandatory shared minimum for every research project that adopts this policy. It applies to long scans, matrix construction, numerical integrations, symbolic derivations with generated artifacts, data transformations, and independent validation runs.
+
+1. **Work in bounded units.** Split a long task into scientifically meaningful, independently checkable units (for example, one matrix row, one parameter block, one benchmark, one isotope, one scan segment, or one validation report). Define the unit's inputs and acceptance checks before execution.
+2. **Compute, validate, then archive before proceeding.** For each completed unit: (a) finish the local/primary-environment computation; (b) run its unit-level integrity and scientific checks; (c) generate a run record and SHA-256 manifest; (d) commit the native output, source/config references, logs needed to resume, and manifest to the appropriate research branch/PR; (e) retrieve the committed files from GitHub and verify path, byte size, record/row counts, and SHA-256 against the local files. Only after remote verification should the next independent unit begin.
+3. **Do not accumulate unarchived results.** A completed unit must not remain solely in a temporary runtime, chat attachment, local scratch directory, or expiring cloud/Actions artifact while subsequent units are computed. If upload is temporarily impossible, stop at the completed unit boundary, preserve it locally, record the exact archival blocker, and resume only after the archive is verified (unless the project owner explicitly authorizes a documented exception).
+4. **Make every unit resumable.** Use stable filenames and identifiers. Record task/run ID, unit ID, status (complete/partial/failed), exact source commit and dirty-diff identity if applicable, input hashes, parameters, environment, command, start/end time, output paths, counts, and checksums. A partial unit must never be labelled complete.
+5. **Resume by identity, not by filename alone.** Before reusing an archived unit, verify its source/config/input fingerprints and output checksum against the current run. Reuse only exact matches; otherwise mark it incompatible and recompute or explicitly justify a migration.
+6. **Preserve history.** Do not silently overwrite an accepted result. Version changed outputs, retain prior manifests and provenance, and record supersession links. Follow the project's existing branch/PR, review, licensing, and data-size rules; this policy does not authorize direct pushes to main.
+7. **Separate archive from scientific acceptance.** Remote hash verification proves that the bytes were archived correctly; it does not prove numerical convergence or physical validity. Report computed, locally checked, remotely archived, numerically validated, and physically validated as distinct statuses.
+8. **Keep native outputs accessible.** Prefer individually stored native files (CSV, JSON/JSONL, NPY/NPZ, HDF5, ROOT, source, logs, reports, and manifests as appropriate). A ZIP/TAR may be included as a convenience or immutable upstream provenance container, but must not be the only representation when its contents are needed for inspection, reuse, or continuation.
+9. **Checkpoint long-running work.** At safe boundaries, persist restart state sufficient to resume without repeating accepted units. Checkpoint metadata must identify exactly which units are included and their hashes; never infer completion from a stale PID or historical process snapshot.
+10. **Report truthfully.** A launched process is not a completed calculation; an uploaded file is not a validated result; a passing CI job is not a substitute for the primary computation. Record actual execution and actual verification evidence only.
+
+For a task that consists of a single indivisible calculation, archive immediately when that calculation and its checks finish. For sensitive or very large data that cannot be committed directly, archive a durable manifest, immutable object location, retrieval instructions, and checksum, subject to the project's approved storage policy.
+
